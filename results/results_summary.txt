@@ -1,0 +1,41 @@
+====================================================================
+  NUMERICAL RESULTS SUMMARY
+  Bayesian Inversion for Diffusion Coefficient Recovery
+====================================================================
+
+  PDE:   -d/dx[a(x) du/dx] = pi^2 sin(pi x),  x in (0,1)
+         u(0) = u(1) = 0  (Dirichlet BCs)
+  True theta:  [1.5 0.8 2.  1.2]  (piecewise-constant, K=4)
+  sigma_n = 0.02,  N_obs = 15,  FEM mesh N = 150
+
+────────────────────────────────────────────────────────────────────
+  REFERENCE POSTERIOR  (exact P1 FEM forward model)
+  MH acceptance rate:  0.084
+
+    k |   True |  Post mean |  Post std |               95% CI | In CI
+  ────────────────────────────────────────────────────────────
+    1 |   1.50 |     1.4742 |    0.0725 | [1.318, 1.604]      | YES
+    2 |   0.80 |     0.7729 |    0.1171 | [0.558, 0.978]      | YES
+    3 |   2.00 |     1.7809 |    0.2757 | [1.346, 2.509]      | YES
+    4 |   1.20 |     1.2676 |    0.0596 | [1.148, 1.385]      | YES
+
+────────────────────────────────────────────────────────────────────
+  SURROGATE STUDY  (Nadaraya-Watson kernel regression)
+
+   n_train |  Surr. L2 err |   Mean W_2 | W_2 per dimension
+  ──────────────────────────────────────────────────────────────
+         5 |    7.6587e-02 |    0.37134 | [0.2037, 0.2809, 0.4787, 0.5221]
+        20 |    1.2975e-01 |    0.28610 | [0.0309, 0.1216, 0.7644, 0.2275]
+        80 |    1.1225e-02 |    0.10808 | [0.0204, 0.2107, 0.1558, 0.0454]
+
+  W_2 improvement (n=5 -> n=80): 3.4x
+
+────────────────────────────────────────────────────────────────────
+  KEY FINDINGS
+
+  1. FEM posterior: all 4 true parameters inside 95% CI.
+  2. Best surrogate (n=80):   W_2 = 0.10808
+  3. Coarse surrogate (n=5):  W_2 = 0.37134
+  4. Improvement factor: 3.4x  confirming W_2 -> 0
+     as surrogate accuracy improves  (Stuart 2010, Section 4).
+====================================================================
